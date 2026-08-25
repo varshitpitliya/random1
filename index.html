@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Stuff Hub</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --accent-hover: #0ea5e9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            transition: background-color 0.5s ease;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid #334155;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--accent-color);
+            font-size: 1.25rem;
+        }
+
+        .output-box {
+            background-color: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: #0f172a;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            margin-top: 50px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Random Stuff Hub</h1>
+        <p>Your one-stop destination for completely random generators!</p>
+    </header>
+
+    <div class="container">
+        <!-- Widget 1: Random Joke -->
+        <div class="card">
+            <div>
+                <h3>😂 Random Joke</h3>
+                <div class="output-box" id="joke-output">Click the button to get a groan-worthy joke!</div>
+            </div>
+            <button onclick="generateJoke()">New Joke</button>
+        </div>
+
+        <!-- Widget 2: Random Fact -->
+        <div class="card">
+            <div>
+                <h3>🧠 Random Fun Fact</h3>
+                <div class="output-box" id="fact-output">Click the button to learn something new!</div>
+            </div>
+            <button onclick="generateFact()">New Fact</button>
+        </div>
+
+        <!-- Widget 3: Color Changer -->
+        <div class="card">
+            <div>
+                <h3>🎨 Random Background Color</h3>
+                <div class="output-box" id="color-output">Current Hex: #0f172a</div>
+            </div>
+            <button onclick="changeBackgroundColor()">Change Color</button>
+        </div>
+
+        <!-- Widget 4: Random Password / String -->
+        <div class="card">
+            <div>
+                <h3>🔑 Random Code Generator</h3>
+                <div class="output-box" id="code-output">Click to generate a secure string</div>
+            </div>
+            <button onclick="generateCode()">Generate Code</button>
+        </div>
+    </div>
+
+    <footer>
+        Built with HTML, CSS, and Vanilla JavaScript.
+    </footer>
+
+    <script>
+        // Jokes Database
+        const jokes = [
+            "Why don't scientists trust atoms? Because they make up everything!",
+            "I told my wife she was drawing her eyebrows too high. She looked surprised.",
+            "Why did the scarecrow win an award? Because he was outstanding in his field.",
+            "Parallel lines have so much in common. It’s a shame they’ll never meet.",
+            "What do you call a fake noodle? An impasta!"
+        ];
+
+        function generateJoke() {
+            const randomIndex = Math.floor(Math.random() * jokes.length);
+            document.getElementById("joke-output").innerText = jokes[randomIndex];
+        }
+
+        // Facts Database
+        const facts = [
+            "Honey never spoils. Archaeologists have found pots of honey in ancient Egyptian tombs that are over 3,000 years old and still edible.",
+            "A single cloud can weigh more than 1.1 million pounds.",
+            "Sea otters hold hands while they sleep so they don't drift apart.",
+            "Octopuses have three hearts and blue blood.",
+            "Bananas are curved because they grow towards the sun against gravity."
+        ];
+
+        function generateFact() {
+            const randomIndex = Math.floor(Math.random() * facts.length);
+            document.getElementById("fact-output").innerText = facts[randomIndex];
+        }
+
+        // Background Color Changer
+        function changeBackgroundColor() {
+            const letters = "0123456789ABCDEF";
+            let color = "#";
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16));
+            }
+            document.body.style.backgroundColor = color;
+            document.getElementById("color-output").innerText = "Current Hex: " + color;
+        }
+
+        // Random Code/Password Generator
+        function generateCode() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+            let code = "";
+            for (let i = 0; i < 10; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById("code-output").innerText = code;
+        }
+    </script>
+</body>
+</html>
+
+
